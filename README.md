@@ -15,6 +15,10 @@ https://www.bolatov.com/
 - `assets/fonts/` — Google Sans typeface and license
 - `CNAME` — Custom domain
 
+The homepage title alternates between Product Designer and MSc HCI every three
+seconds, using a duplicate first title for a seamless loop. With reduced motion
+enabled, the title stays static and the credentials remain visible.
+
 ## Local preview
 
 ```sh
