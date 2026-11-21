@@ -980,13 +980,12 @@ a:focus-visible { outline: 3px solid var(--orchid); outline-offset: 5px; }
 .hero-text > .hero-credentials { flex-basis: 100%; margin-top: 0; }
 .hero-animation-wrap { display: block; flex: 0 0 auto; width: max-content; max-width: 100%; height: var(--hero-line-height); overflow: hidden; }
 .hero-animated .hero-heading { height: var(--hero-line-height); white-space: nowrap; }
-.motion-ready .hero-animated { animation: hero-titles 12s ease-in-out infinite; }
+.motion-ready .hero-animated { animation: hero-titles 9s ease-in-out infinite; }
 .motion-ready .hero-credentials { display: none; }
 @keyframes hero-titles {
-  0%, 22% { transform: translateY(0); }
-  27%, 49% { transform: translateY(-25%); }
-  54%, 76% { transform: translateY(-50%); }
-  81%, 100% { transform: translateY(-75%); }
+  0%, 30% { transform: translateY(0); }
+  35%, 65% { transform: translateY(-33.333%); }
+  70%, 100% { transform: translateY(-66.667%); }
 }
 .hero-shpere-wrapper { position: absolute; inset: auto 0 0 auto; z-index: -100; display: flex; align-items: center; justify-content: center; width: 600px; max-width: 100%; height: 280px; pointer-events: none; }
 .sphere-wrapper { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; perspective: 400px; }
