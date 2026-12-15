@@ -10,43 +10,19 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hero = document.querySelector('.hero-wrapper');
-  const sphere = hero?.querySelector('.sphere');
 
-  if (sphere) {
-    // Twelve planes, each with thirty-six staggered dots.
-    const fragment = document.createDocumentFragment();
-    for (let planeIndex = 1; planeIndex <= 12; planeIndex++) {
-      const plane = document.createElement('div');
-      plane.className = 'plane';
-      plane.style.transform = `rotateY(${planeIndex * 15}deg)`;
-      for (let spokeIndex = 1; spokeIndex <= 36; spokeIndex++) {
-        const spoke = document.createElement('div');
-        spoke.className = 'spoke';
-        spoke.style.transform = `rotateZ(${spokeIndex * 10}deg)`;
-        const dot = document.createElement('div');
-        dot.className = 'dot';
-        dot.style.backgroundColor = spokeIndex % 2 === 0 ? '#DF53CB' : '#364EE5';
-        const step = Math.min(spokeIndex, 36 - spokeIndex);
-        const delay = step === 18 ? .95 : step * .05;
-        dot.style.animationDelay = `${delay}s`;
-        spoke.append(dot);
-        plane.append(spoke);
-      }
-      fragment.append(plane);
+  if (hero) {
+    let onscreen = false;
+    function syncMotion() {
+      hero.classList.toggle('motion-paused', !onscreen || document.hidden || reducedMotion.matches);
     }
-    sphere.append(fragment);
-    hero.classList.add('motion-ready');
-    let visible = true;
-    function syncHero() {
-      hero.classList.toggle('motion-paused', !visible || document.hidden || reducedMotion.matches);
-    }
-    new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
-      syncHero();
+    hero.classList.add('motion-paused');
+    new IntersectionObserver(([entry]) => {
+      onscreen = entry.isIntersecting;
+      syncMotion();
     }).observe(hero);
-    document.addEventListener('visibilitychange', syncHero);
-    reducedMotion.addEventListener('change', syncHero);
-    syncHero();
+    document.addEventListener('visibilitychange', syncMotion);
+    reducedMotion.addEventListener('change', syncMotion);
   }
 
   const cursor = document.querySelector('.cursors');
